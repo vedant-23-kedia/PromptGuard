@@ -32,3 +32,6 @@ dist/
 # Local run logs
 results_*.log
 results_*_done.txt
+
+# Submission material (never published)
+submission/
