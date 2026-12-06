@@ -141,8 +141,23 @@ streamlit run streamlit_app.py
   the output check.
 - **Integrity:** verify the hash chain and check an external anchor.
 - **Load simulated traffic** fills an empty log with made-up requests (clearly marked as
-  simulated) so the charts have data. `requirements.txt` and `streamlit_app.py` make the
-  app deployable on Streamlit Community Cloud (rules only: model weights are not in the repo).
+  simulated) so the charts have data.
+
+**Hosting it (Streamlit Community Cloud).** `streamlit_app.py` and `requirements.txt` are the
+entry point and install line. On <https://share.streamlit.io> choose *Create app*, pick this
+repository, branch `main`, main file `streamlit_app.py`, and Python 3.12 under *Advanced
+settings*. The hosted app:
+
+- gives **each visitor a private, temporary session** (own audit log and key), so several people
+  can use it at once without affecting each other, and nothing persists after the session;
+- downloads the trained model at first start from the release asset named in
+  `src/promptguard/hosting.py` and **checks its SHA-256 before using it**; if the download fails
+  it runs rules-only and says so in the sidebar;
+- uses a stand-in assistant, and all traffic is simulated or typed in by the visitor.
+
+Free hosted apps go to sleep after a period of inactivity and wake on the next visit (a short
+wait). Set `PROMPTGUARD_MODEL_URL` / `PROMPTGUARD_MODEL_SHA256` to host the model elsewhere, or
+`PROMPTGUARD_OFFLINE=1` to disable downloads.
 
 ### Web demo (tamper detection)
 

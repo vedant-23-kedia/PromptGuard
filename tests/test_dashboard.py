@@ -69,6 +69,7 @@ def test_streamlit_app_runs_and_shows_simulated_data(tmp_path, monkeypatch):
     from streamlit.testing.v1 import AppTest
     log = str(tmp_path / "dash.jsonl")
     monkeypatch.setenv("PROMPTGUARD_LOG", log)
+    monkeypatch.setenv("PROMPTGUARD_OFFLINE", "1")
     monkeypatch.setenv("PROMPTGUARD_KEY_FILE", str(tmp_path / "k"))
     root = Path(__file__).resolve().parent.parent
     at = AppTest.from_file(str(root / "streamlit_app.py"), default_timeout=60).run()
@@ -88,6 +89,7 @@ def test_streamlit_try_it_and_integrity_tabs(tmp_path, monkeypatch):
     from streamlit.testing.v1 import AppTest
     log = str(tmp_path / "dash.jsonl")
     monkeypatch.setenv("PROMPTGUARD_LOG", log)
+    monkeypatch.setenv("PROMPTGUARD_OFFLINE", "1")
     monkeypatch.setenv("PROMPTGUARD_KEY_FILE", str(tmp_path / "k"))
     root = Path(__file__).resolve().parent.parent
     at = AppTest.from_file(str(root / "streamlit_app.py"), default_timeout=60).run()

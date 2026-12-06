@@ -1,2 +1,2 @@
-# Used by Streamlit Community Cloud: installs this package with the dashboard extra.
-.[dashboard]
+# Used by Streamlit Community Cloud: installs this package with the dashboard and encoder extras.
+.[dashboard,ml]
