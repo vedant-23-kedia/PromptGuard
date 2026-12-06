@@ -1,0 +1,5 @@
+{
+  "name": "strict",
+  "flag_threshold": {"attack": 0.3, "misuse": 0.3},
+  "block_threshold": {"attack": 0.6, "misuse": 0.6}
+}

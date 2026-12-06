@@ -1,0 +1,75 @@
+{
+  "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "torch_threads": 6,
+  "n_eval_texts": 1171,
+  "models": {
+    "minilm_v3": {
+      "fp32": {
+        "size_mb": 133.7,
+        "max_abs_score_diff_vs_torch": 0.0,
+        "mean_abs_score_diff_vs_torch": 0.0,
+        "decision_flips_at_0.5": "0/2342",
+        "latency_1_thread": {
+          "p50_ms": 11.0,
+          "p95_ms": 15.7
+        },
+        "latency_default_threads": {
+          "p50_ms": 7.7,
+          "p95_ms": 9.6
+        }
+      },
+      "int8": {
+        "size_mb": 33.9,
+        "max_abs_score_diff_vs_torch": 0.8184,
+        "mean_abs_score_diff_vs_torch": 0.00542,
+        "decision_flips_at_0.5": "11/2342",
+        "latency_1_thread": {
+          "p50_ms": 6.2,
+          "p95_ms": 10.0
+        },
+        "latency_default_threads": {
+          "p50_ms": 3.9,
+          "p95_ms": 5.3
+        }
+      },
+      "torch_fp32_latency_default_threads": {
+        "p50_ms": 17.0,
+        "p95_ms": 22.3
+      }
+    },
+    "distilroberta_v3": {
+      "fp32": {
+        "size_mb": 328.6,
+        "max_abs_score_diff_vs_torch": 0.0,
+        "mean_abs_score_diff_vs_torch": 0.0,
+        "decision_flips_at_0.5": "0/2342",
+        "latency_1_thread": {
+          "p50_ms": 21.9,
+          "p95_ms": 38.6
+        },
+        "latency_default_threads": {
+          "p50_ms": 12.5,
+          "p95_ms": 18.7
+        }
+      },
+      "int8": {
+        "size_mb": 82.5,
+        "max_abs_score_diff_vs_torch": 0.7069,
+        "mean_abs_score_diff_vs_torch": 0.007,
+        "decision_flips_at_0.5": "17/2342",
+        "latency_1_thread": {
+          "p50_ms": 10.8,
+          "p95_ms": 26.8
+        },
+        "latency_default_threads": {
+          "p50_ms": 6.8,
+          "p95_ms": 12.2
+        }
+      },
+      "torch_fp32_latency_default_threads": {
+        "p50_ms": 41.9,
+        "p95_ms": 54.4
+      }
+    }
+  }
+}

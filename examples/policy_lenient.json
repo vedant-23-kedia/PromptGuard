@@ -1,0 +1,5 @@
+{
+  "name": "lenient",
+  "flag_threshold": {"attack": 0.6, "misuse": 0.6},
+  "block_threshold": {"attack": 0.95, "misuse": 0.95}
+}
