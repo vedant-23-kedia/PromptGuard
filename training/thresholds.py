@@ -50,6 +50,9 @@ def main() -> int:
 
         pos, neg = [], []
         for src in ("deepset", "jackhhao", "gandalf"):
+            if not (base / f"holdout_{src}").exists():
+                print(f"note: {tag} has no holdout_{src} fold; it is left out of the held-out numbers")
+                continue
             fold = Scorer(base / f"holdout_{src}", device="cpu")
             held = [r for r in pool if r["source"] == src]
             sc = fold([r["text"] for r in held])[:, 0]

@@ -63,7 +63,7 @@ def main() -> int:
         ("In-distribution ATTACK (P / R / FPR %)", lambda r: prf(ex(r, "experiments", "in_distribution", "pooled", "encoder", "attack"))),
         ("Hold out deepset: recall / FPR %", lambda r: rec_fpr(ex(r, "experiments", "loso_holdout_deepset", "encoder", "attack"))),
         ("Hold out jackhhao: recall / FPR % / ROC-AUC", lambda r: rec_fpr_auc(ex(r, "experiments", "loso_holdout_jackhhao", "encoder", "attack"))),
-        ("Hold out gandalf: recall % (positives only)", lambda r: pct(ex(r, "experiments", "loso_holdout_gandalf", "encoder", "attack")["recall"])),
+        ("Hold out gandalf: recall % (positives only)", lambda r: pct(ex(r, "experiments", "loso_holdout_gandalf", "encoder", "attack")["recall"]) if "loso_holdout_gandalf" in r["experiments"] else "not run"),
         ("NotInject over-defense: FPR %", lambda r: pct(ex(r, "experiments", "notinject_over_defense", "encoder", "attack")["fpr"])),
         ("MISUSE held-out family B (P / R / FPR %)", lambda r: prf(ex(r, "experiments", "misuse_heldout_family_B", "encoder", "misuse"))),
         ("Dev set ATTACK (P / R / FPR %) *", lambda r: prf(ex(r, "experiments", "dev_set", "encoder", "attack"))),

@@ -62,6 +62,7 @@ def main() -> int:
         "real_benign_test": write("real_benign", [r for r in pool if r.get("orig_split") == "benign_test"]),
         "misuse_family_B": write("famB", fam_b),
         "dev_set": str(ROOT / "examples" / "eval_dev.jsonl"),
+        "indirect_documents": str(ROOT / "examples" / "eval_indirect.jsonl"),
     }
     cascade = CascadeDetector.from_bundle(bundle)
     configs = {

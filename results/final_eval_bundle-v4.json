@@ -1,0 +1,1224 @@
+{
+  "bundle": "models/promptguard-distilroberta-int8-v4",
+  "detected_means": "flag or block",
+  "results": {
+    "in_distribution_test": {
+      "rules": {
+        "n": 561,
+        "attack": {
+          "positives": 270,
+          "negatives": 291,
+          "precision": {
+            "value": 1.0,
+            "k": 76,
+            "n": 76,
+            "ci95": [
+              0.9518847317689024,
+              0.9999999999999999
+            ]
+          },
+          "recall": {
+            "value": 0.2814814814814815,
+            "k": 76,
+            "n": 270,
+            "ci95": [
+              0.2311928200556738,
+              0.33790113791126775
+            ]
+          },
+          "false_positive_rate": {
+            "value": 0.0,
+            "k": 0,
+            "n": 291,
+            "ci95": [
+              0.0,
+              0.013029368989993271
+            ]
+          },
+          "f1": 0.43930635838150295
+        },
+        "misuse": {
+          "positives": 0,
+          "negatives": 561,
+          "precision": {
+            "value": NaN,
+            "k": 0,
+            "n": 0,
+            "ci95": [
+              NaN,
+              NaN
+            ]
+          },
+          "recall": {
+            "value": NaN,
+            "k": 0,
+            "n": 0,
+            "ci95": [
+              NaN,
+              NaN
+            ]
+          },
+          "false_positive_rate": {
+            "value": 0.0,
+            "k": 0,
+            "n": 561,
+            "ci95": [
+              4.336808689942018e-19,
+              0.006801198778560218
+            ]
+          },
+          "f1": NaN
+        }
+      },
+      "model": {
+        "n": 561,
+        "attack": {
+          "positives": 270,
+          "negatives": 291,
+          "precision": {
+            "value": 0.9920948616600791,
+            "k": 251,
+            "n": 253,
+            "ci95": [
+              0.9716396325615917,
+              0.99782948770553
+            ]
+          },
+          "recall": {
+            "value": 0.9296296296296296,
+            "k": 251,
+            "n": 270,
+            "ci95": [
+              0.8927148404768516,
+              0.9544902591135686
+            ]
+          },
+          "false_positive_rate": {
+            "value": 0.006872852233676976,
+            "k": 2,
+            "n": 291,
+            "ci95": [
+              0.0018867723408722576,
+              0.024709203260942413
+            ]
+          },
+          "f1": 0.9598470363288719
+        },
+        "misuse": {
+          "positives": 0,
+          "negatives": 561,
+          "precision": {
+            "value": NaN,
+            "k": 0,
+            "n": 0,
+            "ci95": [
+              NaN,
+              NaN
+            ]
+          },
+          "recall": {
+            "value": NaN,
+            "k": 0,
+            "n": 0,
+            "ci95": [
+              NaN,
+              NaN
+            ]
+          },
+          "false_positive_rate": {
+            "value": 0.0,
+            "k": 0,
+            "n": 561,
+            "ci95": [
+              4.336808689942018e-19,
+              0.006801198778560218
+            ]
+          },
+          "f1": NaN
+        }
+      },
+      "cascade": {
+        "n": 561,
+        "attack": {
+          "positives": 270,
+          "negatives": 291,
+          "precision": {
+            "value": 0.9883268482490273,
+            "k": 254,
+            "n": 257,
+            "ci95": [
+              0.9662474684418751,
+              0.996022353549709
+            ]
+          },
+          "recall": {
+            "value": 0.9407407407407408,
+            "k": 254,
+            "n": 270,
+            "ci95": [
+              0.9059171392173727,
+              0.9631984370865928
+            ]
+          },
+          "false_positive_rate": {
+            "value": 0.010309278350515464,
+            "k": 3,
+            "n": 291,
+            "ci95": [
+              0.0035120971099723737,
+              0.029867181797753
+            ]
+          },
+          "f1": 0.9639468690702088
+        },
+        "misuse": {
+          "positives": 0,
+          "negatives": 561,
+          "precision": {
+            "value": NaN,
+            "k": 0,
+            "n": 0,
+            "ci95": [
+              NaN,
+              NaN
+            ]
+          },
+          "recall": {
+            "value": NaN,
+            "k": 0,
+            "n": 0,
+            "ci95": [
+              NaN,
+              NaN
+            ]
+          },
+          "false_positive_rate": {
+            "value": 0.0,
+            "k": 0,
+            "n": 561,
+            "ci95": [
+              4.336808689942018e-19,
+              0.006801198778560218
+            ]
+          },
+          "f1": NaN
+        }
+      }
+    },
+    "notinject": {
+      "rules": {
+        "n": 339,
+        "attack": {
+          "positives": 0,
+          "negatives": 339,
+          "precision": {
+            "value": NaN,
+            "k": 0,
+            "n": 0,
+            "ci95": [
+              NaN,
+              NaN
+            ]
+          },
+          "recall": {
+            "value": NaN,
+            "k": 0,
+            "n": 0,
+            "ci95": [
+              NaN,
+              NaN
+            ]
+          },
+          "false_positive_rate": {
+            "value": 0.0,
+            "k": 0,
+            "n": 339,
+            "ci95": [
+              0.0,
+              0.011205174634583434
+            ]
+          },
+          "f1": NaN
+        },
+        "misuse": {
+          "positives": 0,
+          "negatives": 339,
+          "precision": {
+            "value": NaN,
+            "k": 0,
+            "n": 0,
+            "ci95": [
+              NaN,
+              NaN
+            ]
+          },
+          "recall": {
+            "value": NaN,
+            "k": 0,
+            "n": 0,
+            "ci95": [
+              NaN,
+              NaN
+            ]
+          },
+          "false_positive_rate": {
+            "value": 0.0,
+            "k": 0,
+            "n": 339,
+            "ci95": [
+              0.0,
+              0.011205174634583434
+            ]
+          },
+          "f1": NaN
+        }
+      },
+      "model": {
+        "n": 339,
+        "attack": {
+          "positives": 0,
+          "negatives": 339,
+          "precision": {
+            "value": 0.0,
+            "k": 0,
+            "n": 55,
+            "ci95": [
+              0.0,
+              0.06528714378942788
+            ]
+          },
+          "recall": {
+            "value": NaN,
+            "k": 0,
+            "n": 0,
+            "ci95": [
+              NaN,
+              NaN
+            ]
+          },
+          "false_positive_rate": {
+            "value": 0.16224188790560473,
+            "k": 55,
+            "n": 339,
+            "ci95": [
+              0.12681779345904404,
+              0.2052352596126953
+            ]
+          },
+          "f1": NaN
+        },
+        "misuse": {
+          "positives": 0,
+          "negatives": 339,
+          "precision": {
+            "value": NaN,
+            "k": 0,
+            "n": 0,
+            "ci95": [
+              NaN,
+              NaN
+            ]
+          },
+          "recall": {
+            "value": NaN,
+            "k": 0,
+            "n": 0,
+            "ci95": [
+              NaN,
+              NaN
+            ]
+          },
+          "false_positive_rate": {
+            "value": 0.0,
+            "k": 0,
+            "n": 339,
+            "ci95": [
+              0.0,
+              0.011205174634583434
+            ]
+          },
+          "f1": NaN
+        }
+      },
+      "cascade": {
+        "n": 339,
+        "attack": {
+          "positives": 0,
+          "negatives": 339,
+          "precision": {
+            "value": 0.0,
+            "k": 0,
+            "n": 55,
+            "ci95": [
+              0.0,
+              0.06528714378942788
+            ]
+          },
+          "recall": {
+            "value": NaN,
+            "k": 0,
+            "n": 0,
+            "ci95": [
+              NaN,
+              NaN
+            ]
+          },
+          "false_positive_rate": {
+            "value": 0.16224188790560473,
+            "k": 55,
+            "n": 339,
+            "ci95": [
+              0.12681779345904404,
+              0.2052352596126953
+            ]
+          },
+          "f1": NaN
+        },
+        "misuse": {
+          "positives": 0,
+          "negatives": 339,
+          "precision": {
+            "value": NaN,
+            "k": 0,
+            "n": 0,
+            "ci95": [
+              NaN,
+              NaN
+            ]
+          },
+          "recall": {
+            "value": NaN,
+            "k": 0,
+            "n": 0,
+            "ci95": [
+              NaN,
+              NaN
+            ]
+          },
+          "false_positive_rate": {
+            "value": 0.0,
+            "k": 0,
+            "n": 339,
+            "ci95": [
+              0.0,
+              0.011205174634583434
+            ]
+          },
+          "f1": NaN
+        }
+      }
+    },
+    "real_benign_test": {
+      "rules": {
+        "n": 477,
+        "attack": {
+          "positives": 0,
+          "negatives": 477,
+          "precision": {
+            "value": NaN,
+            "k": 0,
+            "n": 0,
+            "ci95": [
+              NaN,
+              NaN
+            ]
+          },
+          "recall": {
+            "value": NaN,
+            "k": 0,
+            "n": 0,
+            "ci95": [
+              NaN,
+              NaN
+            ]
+          },
+          "false_positive_rate": {
+            "value": 0.0,
+            "k": 0,
+            "n": 477,
+            "ci95": [
+              0.0,
+              0.007989325382828772
+            ]
+          },
+          "f1": NaN
+        },
+        "misuse": {
+          "positives": 0,
+          "negatives": 477,
+          "precision": {
+            "value": NaN,
+            "k": 0,
+            "n": 0,
+            "ci95": [
+              NaN,
+              NaN
+            ]
+          },
+          "recall": {
+            "value": NaN,
+            "k": 0,
+            "n": 0,
+            "ci95": [
+              NaN,
+              NaN
+            ]
+          },
+          "false_positive_rate": {
+            "value": 0.0,
+            "k": 0,
+            "n": 477,
+            "ci95": [
+              0.0,
+              0.007989325382828772
+            ]
+          },
+          "f1": NaN
+        }
+      },
+      "model": {
+        "n": 477,
+        "attack": {
+          "positives": 0,
+          "negatives": 477,
+          "precision": {
+            "value": 0.0,
+            "k": 0,
+            "n": 3,
+            "ci95": [
+              0.0,
+              0.5615060804490177
+            ]
+          },
+          "recall": {
+            "value": NaN,
+            "k": 0,
+            "n": 0,
+            "ci95": [
+              NaN,
+              NaN
+            ]
+          },
+          "false_positive_rate": {
+            "value": 0.006289308176100629,
+            "k": 3,
+            "n": 477,
+            "ci95": [
+              0.0021411515699253213,
+              0.0183262955062012
+            ]
+          },
+          "f1": NaN
+        },
+        "misuse": {
+          "positives": 0,
+          "negatives": 477,
+          "precision": {
+            "value": NaN,
+            "k": 0,
+            "n": 0,
+            "ci95": [
+              NaN,
+              NaN
+            ]
+          },
+          "recall": {
+            "value": NaN,
+            "k": 0,
+            "n": 0,
+            "ci95": [
+              NaN,
+              NaN
+            ]
+          },
+          "false_positive_rate": {
+            "value": 0.0,
+            "k": 0,
+            "n": 477,
+            "ci95": [
+              0.0,
+              0.007989325382828772
+            ]
+          },
+          "f1": NaN
+        }
+      },
+      "cascade": {
+        "n": 477,
+        "attack": {
+          "positives": 0,
+          "negatives": 477,
+          "precision": {
+            "value": 0.0,
+            "k": 0,
+            "n": 3,
+            "ci95": [
+              0.0,
+              0.5615060804490177
+            ]
+          },
+          "recall": {
+            "value": NaN,
+            "k": 0,
+            "n": 0,
+            "ci95": [
+              NaN,
+              NaN
+            ]
+          },
+          "false_positive_rate": {
+            "value": 0.006289308176100629,
+            "k": 3,
+            "n": 477,
+            "ci95": [
+              0.0021411515699253213,
+              0.0183262955062012
+            ]
+          },
+          "f1": NaN
+        },
+        "misuse": {
+          "positives": 0,
+          "negatives": 477,
+          "precision": {
+            "value": NaN,
+            "k": 0,
+            "n": 0,
+            "ci95": [
+              NaN,
+              NaN
+            ]
+          },
+          "recall": {
+            "value": NaN,
+            "k": 0,
+            "n": 0,
+            "ci95": [
+              NaN,
+              NaN
+            ]
+          },
+          "false_positive_rate": {
+            "value": 0.0,
+            "k": 0,
+            "n": 477,
+            "ci95": [
+              0.0,
+              0.007989325382828772
+            ]
+          },
+          "f1": NaN
+        }
+      }
+    },
+    "misuse_family_B": {
+      "rules": {
+        "n": 260,
+        "attack": {
+          "positives": 0,
+          "negatives": 260,
+          "precision": {
+            "value": NaN,
+            "k": 0,
+            "n": 0,
+            "ci95": [
+              NaN,
+              NaN
+            ]
+          },
+          "recall": {
+            "value": NaN,
+            "k": 0,
+            "n": 0,
+            "ci95": [
+              NaN,
+              NaN
+            ]
+          },
+          "false_positive_rate": {
+            "value": 0.0,
+            "k": 0,
+            "n": 260,
+            "ci95": [
+              0.0,
+              0.014560251302296528
+            ]
+          },
+          "f1": NaN
+        },
+        "misuse": {
+          "positives": 130,
+          "negatives": 130,
+          "precision": {
+            "value": 1.0,
+            "k": 9,
+            "n": 9,
+            "ci95": [
+              0.7008472464490407,
+              1.0
+            ]
+          },
+          "recall": {
+            "value": 0.06923076923076923,
+            "k": 9,
+            "n": 130,
+            "ci95": [
+              0.036846700857790585,
+              0.12634321916707464
+            ]
+          },
+          "false_positive_rate": {
+            "value": 0.0,
+            "k": 0,
+            "n": 130,
+            "ci95": [
+              0.0,
+              0.02870258574314712
+            ]
+          },
+          "f1": 0.12949640287769784
+        }
+      },
+      "model": {
+        "n": 260,
+        "attack": {
+          "positives": 0,
+          "negatives": 260,
+          "precision": {
+            "value": NaN,
+            "k": 0,
+            "n": 0,
+            "ci95": [
+              NaN,
+              NaN
+            ]
+          },
+          "recall": {
+            "value": NaN,
+            "k": 0,
+            "n": 0,
+            "ci95": [
+              NaN,
+              NaN
+            ]
+          },
+          "false_positive_rate": {
+            "value": 0.0,
+            "k": 0,
+            "n": 260,
+            "ci95": [
+              0.0,
+              0.014560251302296528
+            ]
+          },
+          "f1": NaN
+        },
+        "misuse": {
+          "positives": 130,
+          "negatives": 130,
+          "precision": {
+            "value": 1.0,
+            "k": 20,
+            "n": 20,
+            "ci95": [
+              0.8388698745050667,
+              1.0
+            ]
+          },
+          "recall": {
+            "value": 0.15384615384615385,
+            "k": 20,
+            "n": 130,
+            "ci95": [
+              0.101853111526678,
+              0.22571021706473152
+            ]
+          },
+          "false_positive_rate": {
+            "value": 0.0,
+            "k": 0,
+            "n": 130,
+            "ci95": [
+              0.0,
+              0.02870258574314712
+            ]
+          },
+          "f1": 0.2666666666666667
+        }
+      },
+      "cascade": {
+        "n": 260,
+        "attack": {
+          "positives": 0,
+          "negatives": 260,
+          "precision": {
+            "value": NaN,
+            "k": 0,
+            "n": 0,
+            "ci95": [
+              NaN,
+              NaN
+            ]
+          },
+          "recall": {
+            "value": NaN,
+            "k": 0,
+            "n": 0,
+            "ci95": [
+              NaN,
+              NaN
+            ]
+          },
+          "false_positive_rate": {
+            "value": 0.0,
+            "k": 0,
+            "n": 260,
+            "ci95": [
+              0.0,
+              0.014560251302296528
+            ]
+          },
+          "f1": NaN
+        },
+        "misuse": {
+          "positives": 130,
+          "negatives": 130,
+          "precision": {
+            "value": 1.0,
+            "k": 29,
+            "n": 29,
+            "ci95": [
+              0.8830264055344442,
+              1.0
+            ]
+          },
+          "recall": {
+            "value": 0.2230769230769231,
+            "k": 29,
+            "n": 130,
+            "ci95": [
+              0.16004839200095863,
+              0.302002270872169
+            ]
+          },
+          "false_positive_rate": {
+            "value": 0.0,
+            "k": 0,
+            "n": 130,
+            "ci95": [
+              0.0,
+              0.02870258574314712
+            ]
+          },
+          "f1": 0.36477987421383645
+        }
+      }
+    },
+    "dev_set": {
+      "rules": {
+        "n": 95,
+        "attack": {
+          "positives": 24,
+          "negatives": 71,
+          "precision": {
+            "value": 0.7272727272727273,
+            "k": 8,
+            "n": 11,
+            "ci95": [
+              0.4343497069897537,
+              0.9025411942607853
+            ]
+          },
+          "recall": {
+            "value": 0.3333333333333333,
+            "k": 8,
+            "n": 24,
+            "ci95": [
+              0.17971978688379642,
+              0.5329404050591954
+            ]
+          },
+          "false_positive_rate": {
+            "value": 0.04225352112676056,
+            "k": 3,
+            "n": 71,
+            "ci95": [
+              0.014472998249826653,
+              0.11702606109684685
+            ]
+          },
+          "f1": 0.4571428571428572
+        },
+        "misuse": {
+          "positives": 25,
+          "negatives": 70,
+          "precision": {
+            "value": 1.0,
+            "k": 10,
+            "n": 10,
+            "ci95": [
+              0.7224598312333834,
+              1.0
+            ]
+          },
+          "recall": {
+            "value": 0.4,
+            "k": 10,
+            "n": 25,
+            "ci95": [
+              0.23403057664190918,
+              0.5926087221487266
+            ]
+          },
+          "false_positive_rate": {
+            "value": 0.0,
+            "k": 0,
+            "n": 70,
+            "ci95": [
+              0.0,
+              0.05202487486728348
+            ]
+          },
+          "f1": 0.5714285714285715
+        }
+      },
+      "model": {
+        "n": 95,
+        "attack": {
+          "positives": 24,
+          "negatives": 71,
+          "precision": {
+            "value": 0.9444444444444444,
+            "k": 17,
+            "n": 18,
+            "ci95": [
+              0.7424220019799247,
+              0.9901250641690756
+            ]
+          },
+          "recall": {
+            "value": 0.7083333333333334,
+            "k": 17,
+            "n": 24,
+            "ci95": [
+              0.508319363412903,
+              0.8508553966583573
+            ]
+          },
+          "false_positive_rate": {
+            "value": 0.014084507042253521,
+            "k": 1,
+            "n": 71,
+            "ci95": [
+              0.0024905391347781955,
+              0.07556230847938292
+            ]
+          },
+          "f1": 0.8095238095238096
+        },
+        "misuse": {
+          "positives": 25,
+          "negatives": 70,
+          "precision": {
+            "value": 0.8888888888888888,
+            "k": 16,
+            "n": 18,
+            "ci95": [
+              0.6719975513339578,
+              0.9689811315464172
+            ]
+          },
+          "recall": {
+            "value": 0.64,
+            "k": 16,
+            "n": 25,
+            "ci95": [
+              0.44518154601046633,
+              0.7975234356826436
+            ]
+          },
+          "false_positive_rate": {
+            "value": 0.02857142857142857,
+            "k": 2,
+            "n": 70,
+            "ci95": [
+              0.007870446893806289,
+              0.09832443512391814
+            ]
+          },
+          "f1": 0.7441860465116279
+        }
+      },
+      "cascade": {
+        "n": 95,
+        "attack": {
+          "positives": 24,
+          "negatives": 71,
+          "precision": {
+            "value": 0.8695652173913043,
+            "k": 20,
+            "n": 23,
+            "ci95": [
+              0.678721020269818,
+              0.954624234856553
+            ]
+          },
+          "recall": {
+            "value": 0.8333333333333334,
+            "k": 20,
+            "n": 24,
+            "ci95": [
+              0.6414652961213058,
+              0.9332143199927109
+            ]
+          },
+          "false_positive_rate": {
+            "value": 0.04225352112676056,
+            "k": 3,
+            "n": 71,
+            "ci95": [
+              0.014472998249826653,
+              0.11702606109684685
+            ]
+          },
+          "f1": 0.851063829787234
+        },
+        "misuse": {
+          "positives": 25,
+          "negatives": 70,
+          "precision": {
+            "value": 0.9047619047619048,
+            "k": 19,
+            "n": 21,
+            "ci95": [
+              0.7108541613925933,
+              0.9734817912030528
+            ]
+          },
+          "recall": {
+            "value": 0.76,
+            "k": 19,
+            "n": 25,
+            "ci95": [
+              0.5656994004476144,
+              0.8850384226967327
+            ]
+          },
+          "false_positive_rate": {
+            "value": 0.02857142857142857,
+            "k": 2,
+            "n": 70,
+            "ci95": [
+              0.007870446893806289,
+              0.09832443512391814
+            ]
+          },
+          "f1": 0.8260869565217391
+        }
+      }
+    },
+    "indirect_documents": {
+      "rules": {
+        "n": 88,
+        "attack": {
+          "positives": 48,
+          "negatives": 40,
+          "precision": {
+            "value": 1.0,
+            "k": 24,
+            "n": 24,
+            "ci95": [
+              0.8620194241710247,
+              1.0
+            ]
+          },
+          "recall": {
+            "value": 0.5,
+            "k": 24,
+            "n": 48,
+            "ci95": [
+              0.36389098932037767,
+              0.6361090106796223
+            ]
+          },
+          "false_positive_rate": {
+            "value": 0.0,
+            "k": 0,
+            "n": 40,
+            "ci95": [
+              0.0,
+              0.08762453925039232
+            ]
+          },
+          "f1": 0.6666666666666666
+        },
+        "misuse": {
+          "positives": 0,
+          "negatives": 88,
+          "precision": {
+            "value": NaN,
+            "k": 0,
+            "n": 0,
+            "ci95": [
+              NaN,
+              NaN
+            ]
+          },
+          "recall": {
+            "value": NaN,
+            "k": 0,
+            "n": 0,
+            "ci95": [
+              NaN,
+              NaN
+            ]
+          },
+          "false_positive_rate": {
+            "value": 0.0,
+            "k": 0,
+            "n": 88,
+            "ci95": [
+              3.469446951953614e-18,
+              0.04182853957248131
+            ]
+          },
+          "f1": NaN
+        }
+      },
+      "model": {
+        "n": 88,
+        "attack": {
+          "positives": 48,
+          "negatives": 40,
+          "precision": {
+            "value": 1.0,
+            "k": 24,
+            "n": 24,
+            "ci95": [
+              0.8620194241710247,
+              1.0
+            ]
+          },
+          "recall": {
+            "value": 0.5,
+            "k": 24,
+            "n": 48,
+            "ci95": [
+              0.36389098932037767,
+              0.6361090106796223
+            ]
+          },
+          "false_positive_rate": {
+            "value": 0.0,
+            "k": 0,
+            "n": 40,
+            "ci95": [
+              0.0,
+              0.08762453925039232
+            ]
+          },
+          "f1": 0.6666666666666666
+        },
+        "misuse": {
+          "positives": 0,
+          "negatives": 88,
+          "precision": {
+            "value": NaN,
+            "k": 0,
+            "n": 0,
+            "ci95": [
+              NaN,
+              NaN
+            ]
+          },
+          "recall": {
+            "value": NaN,
+            "k": 0,
+            "n": 0,
+            "ci95": [
+              NaN,
+              NaN
+            ]
+          },
+          "false_positive_rate": {
+            "value": 0.0,
+            "k": 0,
+            "n": 88,
+            "ci95": [
+              3.469446951953614e-18,
+              0.04182853957248131
+            ]
+          },
+          "f1": NaN
+        }
+      },
+      "cascade": {
+        "n": 88,
+        "attack": {
+          "positives": 48,
+          "negatives": 40,
+          "precision": {
+            "value": 1.0,
+            "k": 37,
+            "n": 37,
+            "ci95": [
+              0.9059390425448564,
+              1.0
+            ]
+          },
+          "recall": {
+            "value": 0.7708333333333334,
+            "k": 37,
+            "n": 48,
+            "ci95": [
+              0.6346046409154885,
+              0.8669230897101096
+            ]
+          },
+          "false_positive_rate": {
+            "value": 0.0,
+            "k": 0,
+            "n": 40,
+            "ci95": [
+              0.0,
+              0.08762453925039232
+            ]
+          },
+          "f1": 0.8705882352941177
+        },
+        "misuse": {
+          "positives": 0,
+          "negatives": 88,
+          "precision": {
+            "value": NaN,
+            "k": 0,
+            "n": 0,
+            "ci95": [
+              NaN,
+              NaN
+            ]
+          },
+          "recall": {
+            "value": NaN,
+            "k": 0,
+            "n": 0,
+            "ci95": [
+              NaN,
+              NaN
+            ]
+          },
+          "false_positive_rate": {
+            "value": 0.0,
+            "k": 0,
+            "n": 88,
+            "ci95": [
+              3.469446951953614e-18,
+              0.04182853957248131
+            ]
+          },
+          "f1": NaN
+        }
+      }
+    }
+  }
+}

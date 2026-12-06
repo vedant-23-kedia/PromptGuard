@@ -1,0 +1,41 @@
+{
+  "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "torch_threads": 6,
+  "n_eval_texts": 1171,
+  "models": {
+    "distilroberta_v4": {
+      "fp32": {
+        "size_mb": 328.6,
+        "max_abs_score_diff_vs_torch": 0.0,
+        "mean_abs_score_diff_vs_torch": 0.0,
+        "decision_flips_at_0.5": "0/2342",
+        "latency_1_thread": {
+          "p50_ms": 37.0,
+          "p95_ms": 73.7
+        },
+        "latency_default_threads": {
+          "p50_ms": 19.5,
+          "p95_ms": 34.8
+        }
+      },
+      "int8": {
+        "size_mb": 82.5,
+        "max_abs_score_diff_vs_torch": 0.8271,
+        "mean_abs_score_diff_vs_torch": 0.01026,
+        "decision_flips_at_0.5": "25/2342",
+        "latency_1_thread": {
+          "p50_ms": 20.9,
+          "p95_ms": 41.2
+        },
+        "latency_default_threads": {
+          "p50_ms": 10.5,
+          "p95_ms": 16.7
+        }
+      },
+      "torch_fp32_latency_default_threads": {
+        "p50_ms": 49.3,
+        "p95_ms": 73.3
+      }
+    }
+  }
+}

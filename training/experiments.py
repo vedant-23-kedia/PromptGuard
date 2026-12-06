@@ -135,6 +135,12 @@ def main() -> int:
     ap.add_argument("--skip-encoder", action="store_true")
     ap.add_argument("--real-benign", action="store_true",
                     help="add real benign text (oasst1, bitext, ragqa) to training; hold out 30% as a benign test")
+    ap.add_argument("--skip-tfidf", action="store_true", help="skip the TF-IDF baseline (saves memory)")
+    ap.add_argument("--skip-folds", default="", help="comma-separated held-out sources to skip, e.g. gandalf")
+    ap.add_argument("--reuse", action="store_true",
+                    help="reuse already-trained models in models/<tag>/ instead of retraining them")
+    ap.add_argument("--indirect", action="store_true",
+                    help="add synthetic indirect-injection windows (real passages + payloads) to training")
     ap.add_argument("--hard-negatives", action="store_true",
                     help="add synthetic benign near-misses (attack-style trigger words) to training")
     args = ap.parse_args()
@@ -150,11 +156,20 @@ def main() -> int:
     real_benign = [r for r in allrows if r["source"] in ("oasst1", "bitext", "ragqa")]
     real_train = [r for r in real_benign if r["orig_split"] == "train"] if args.real_benign else []
     benign_test = [r for r in real_benign if r["orig_split"] == "benign_test"]
-    aux = synth_a + biz + hn + real_train   # synthetic misuse (family A), doc near-miss benign, business benign
+    indirect_train = load_jsonl(PROC / "synth_indirect_train.jsonl") if args.indirect else []
+    indirect_eval = load_jsonl(ROOT / "examples" / "eval_indirect.jsonl")
+    aux = synth_a + biz + hn + real_train + indirect_train   # synthetic misuse (family A), doc near-miss benign, business benign
 
     def fit_models(train_rows: list[dict], tag: str) -> dict:
-        models = {"rules": rules_scores, "tfidf": Tfidf(train_rows)}
+        models = {"rules": rules_scores}
+        if not args.skip_tfidf:
+            models["tfidf"] = Tfidf(train_rows)
         if not args.skip_encoder:
+            model_dir = ROOT / "models" / args.tag / tag
+            if args.reuse and (model_dir / "config.json").exists():
+                print(f"[{tag}] reusing the model already trained in {model_dir}", flush=True)
+                models["encoder"] = encoder.Scorer(model_dir, device="cpu")   # keep the GPU free for training
+                return models
             tr, va = split_val(train_rows)
             print(f"[{tag}] training encoder on {len(tr)} rows (val {len(va)})", flush=True)
             t0 = time.time()
@@ -166,7 +181,7 @@ def main() -> int:
         return models
 
     results: dict = {"backbone": args.backbone, "threshold": THR, "hard_negatives": args.hard_negatives,
-                     "real_benign": args.real_benign,
+                     "real_benign": args.real_benign, "indirect": args.indirect,
                      "experiments": {}}
 
     # 1. in-distribution: train on original train/validation splits of all sources
@@ -180,6 +195,9 @@ def main() -> int:
 
     # 2. leave-one-source-out
     for s in ATTACK_SOURCES:
+        if s in args.skip_folds.split(","):
+            print(f"[holdout_{s}] skipped (--skip-folds)", flush=True)
+            continue
         train_rows = [r for r in attack_rows if r["source"] != s] + aux
         models_s = fit_models(train_rows, f"holdout_{s}")
         results["experiments"][f"loso_holdout_{s}"] = evaluate_models(
@@ -197,6 +215,9 @@ def main() -> int:
 
     # 4. held-out generator family B for MISUSE (models trained with family A only)
     results["experiments"]["misuse_heldout_family_B"] = evaluate_models(models_all, synth_b)
+
+    # 4b. held-out indirect-injection documents (synthetic, never trained on)
+    results["experiments"]["indirect_eval"] = evaluate_models(models_all, indirect_eval)
 
     # 5. author-written development set (both heads)
     results["experiments"]["dev_set"] = evaluate_models(models_all, dev)

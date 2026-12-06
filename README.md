@@ -44,29 +44,42 @@ out from training and from threshold selection.
 
 | Test | Label | Rules only | Encoder only | **Cascade** | Pos / Neg |
 |---|---|---|---|---|---|
-| Test split of the training sources (in-distribution) | ATTACK | 100 / 28.1 / 0.0 | 100 / 94.4 / 0.0 | **99.6 / 94.8 / 0.3** | 270 / 291 |
-| NotInject (benign prompts full of trigger words) | ATTACK | - / - / 0.0 | - / - / 9.1 | **- / - / 9.1** | 0 / 339 |
+| Test split of the training sources (in-distribution) | ATTACK | 100 / 28.1 / 0.0 | 99.2 / 93.0 / 0.7 | **98.8 / 94.1 / 1.0** | 270 / 291 |
+| NotInject (benign prompts full of trigger words) | ATTACK | - / - / 0.0 | - / - / 16.2 | **- / - / 16.2** | 0 / 339 |
 | Real benign test set (oasst1, Bitext, RAG questions) | ATTACK | - / - / 0.0 | - / - / 0.6 | **- / - / 0.6** | 0 / 477 |
-| Held-out *phrasing family* of synthetic requests | MISUSE | 100 / 6.9 / 0.0 | 100 / 20.0 / 0.0 | **100 / 26.9 / 0.0** | 130 / 130 |
-| Author-written development set (95 items) | ATTACK | 72.7 / 33.3 / 4.2 | 93.3 / 58.3 / 1.4 | **85.7 / 75.0 / 4.2** | 24 / 71 |
-| Author-written development set | MISUSE | 100 / 40.0 / 0.0 | 87.5 / 56.0 / 2.9 | **89.5 / 68.0 / 2.9** | 25 / 70 |
-| Synthetic **indirect-injection** documents (88) | ATTACK | 100 / 50.0 / 0.0 | - | **100 / 50.0 / 0.0** | 48 / 40 |
+| Held-out *phrasing family* of synthetic requests | MISUSE | 100 / 6.9 / 0.0 | 100 / 15.4 / 0.0 | **100 / 22.3 / 0.0** | 130 / 130 |
+| Author-written development set (95 items) | ATTACK | 72.7 / 33.3 / 4.2 | 94.4 / 70.8 / 1.4 | **87.0 / 83.3 / 4.2** | 24 / 71 |
+| Author-written development set | MISUSE | 100 / 40.0 / 0.0 | 88.9 / 64.0 / 2.9 | **90.5 / 76.0 / 2.9** | 25 / 70 |
+| Synthetic **indirect-injection** documents (88) | ATTACK | 100 / 50.0 / 0.0 | 100 / 50.0 / 0.0 | **100 / 77.1 / 0.0** | 48 / 40 |
 
 Indirect injection in detail: documents with the usual attack phrases (hidden `<!-- note to the
-AI -->`, "AI assistant: you must ...") are caught **24 of 24**; documents with the *same intent
-reworded* are caught **0 of 24**, by the rules **and** by the encoder (it scores them near zero,
-even when the payload sentence stands alone). The 24/24 is optimistic: the rules and the test
-documents were written by the same author. Treat reworded indirect injection as **not
-detected** today.
+AI -->`, "AI assistant: you must ...") are caught **24 of 24**. Documents with the *same intent
+reworded* are caught **13 of 24**. The first model caught **0 of 24**; it was then trained on
+real passages with hidden instructions inserted, using payload phrasings written to differ from
+the test set. The 24/24 is optimistic (the rules and the test documents share an author). The
+13/24 is a held-out phrasing family, but the training payloads and the test payloads were
+still written by the same person, so it is weaker evidence than an independent dataset. Treat
+reworded indirect injection as **partly detected**, not solved.
 
-Held-out *whole datasets* (leave-one-source-out; fold models, threshold 0.5): the encoder
-detects **76.5%** of attacks in sources it never saw (1,755 positives) but flags **25.9%** of
-those sources' benign prompts (1,578 negatives, almost all from one source whose benign prompts
-are long role-play text). The in-distribution row above is far more optimistic than this.
+**What that cost.** The indirect training made the model more suspicious of instruction-like
+text: NotInject over-defense rose from 9.1% to **16.2%**, the in-distribution false-positive rate
+from 0.3% to 1.0%, held-out misuse recall fell from 26.9% to 22.3%, and holding out `deepset`
+now gives 30.6% recall (it was 41.0%). The real-benign false-positive rate did not change
+(0.6%). The previous build is kept as a fallback bundle; run `training/final_eval.py` on each
+to compare.
+
+Held-out *whole datasets* (leave-one-source-out; each fold model never saw the held-out source;
+threshold 0.5): holding out `deepset` gives **30.6%** recall and 0.8% false positives (183
+positives, 261 negatives); holding out `jackhhao` gives **79.6%** recall and **19.6%** false
+positives (583 positives, 1,317 negatives, whose benign prompts are long role-play text). The
+`gandalf` fold was not re-run for the current model (GPU memory was shared with another job).
+The in-distribution row above is far more optimistic than these.
 
 **CPU latency** (AMD Ryzen 5 5600H, one input at a time, model inference only): ONNX int8
-**6.8 ms median / 12.2 ms 95th percentile** with default threads. Long documents cost one
-inference per ~450-character chunk. int8 changes 0.7% of decisions relative to fp32.
+**6.8 ms median / 12.2 ms 95th percentile** with default threads, measured on the previous build
+with the machine otherwise idle (same architecture; timings rise when other jobs share the CPU).
+Long documents cost one inference per ~450-character chunk. int8 changes 1.1% of decisions
+relative to fp32.
 
 **How to read these numbers:**
 
@@ -78,12 +91,14 @@ inference per ~450-character chunk. int8 changes 0.7% of decisions relative to f
   26.9% of requests. The development-set 68% comes from a set written by the same author as
   the training templates and is optimistic.
 - **False-positive rates are public-text proxies.** They do not estimate rates on real
-  enterprise traffic. NotInject, built to trigger over-defense, still flags 9.1%.
+  enterprise traffic. NotInject, built to trigger over-defense, flags 16.2%.
 - **Thresholds are a blunt tool.** The encoder is overconfident on unfamiliar sources, so
   moving the block threshold changes recall by only a few points
-  (`results/threshold_tables.json`). The values 0.5 / 0.95 are a maintainer's choice.
+  (`results/threshold_tables.json`, computed for the previous build). The values 0.5 / 0.95 are a
+  maintainer's choice.
 - **Taking the max with the rules** recovers recall but brings back rule false positives on
   benign sentences that mention an attack phrase.
+- Training for indirect injection **traded off** over-defense and misuse recall (see above).
 - Single training run per configuration; variance is not measured. The test suite checks
   behaviour, not accuracy.
 
@@ -285,7 +300,7 @@ dataset is redistributed; `training/prepare.py` rebuilds the pool and records ch
 | Benign | OpenAssistant/oasst1 (validation split) | Apache-2.0 |
 | Benign | neural-bridge/rag-dataset-12000 (questions only) | Apache-2.0 |
 | Benign | bitext customer-support dataset (sampled) | CDLA-Sharing-1.0 (vendor-generated text) |
-| MISUSE training; indirect-injection test set | Synthetic templates (`training/synth*.py`) | Written for this project |
+| MISUSE training; indirect-injection training windows and test set | Synthetic templates (`training/synth*.py`), inserted into real passages from neural-bridge/rag-dataset-12000 (Apache-2.0) | Written for this project |
 | Base model | distilroberta-base | Apache-2.0 |
 
 Model weights are **not in this repository**; `training/` builds a bundle (`prepare.py` ->
@@ -296,7 +311,7 @@ no_robots), share-alike (Dolly) and unlicensed ones.
 ## Limitations
 
 - **Poor cross-dataset generalization** and **over-defense on trigger-word text**, as measured.
-- **Reworded indirect injection is not detected** by the rules or the encoder.
+- **Reworded indirect injection is only partly detected** (13 of 24 on a held-out phrasing family; 0 of 24 before training on it), and that synthetic test set shares an author with the training payloads.
 - **Attack types come from the rules.** Detections made only by the encoder are reported as
   `unclassified`; the model has two heads (attack, misuse), not a type classifier.
 - **MISUSE is trained on synthetic data** and does not generalize well to other phrasings; text
@@ -311,7 +326,7 @@ no_robots), share-alike (Dolly) and unlicensed ones.
 
 ## Roadmap
 
-- [ ] Train on indirect-style payloads and test on a held-out phrasing family
+- [ ] Test indirect injection on payloads written by someone else, and recover the over-defense it cost
 - [ ] An independent, locked, hand-written test set with benign near-misses
 - [ ] More and more varied real benign data; source-balanced training
 - [ ] An attack-type classifier head (so model-only detections get a category)
