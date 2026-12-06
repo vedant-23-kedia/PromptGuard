@@ -143,6 +143,9 @@ streamlit run streamlit_app.py
 - **Load simulated traffic** fills an empty log with made-up requests (clearly marked as
   simulated) so the charts have data.
 
+**Live demo:** <https://promptguard-qkjzzvyhv3hejzccqknvv3.streamlit.app/> (free hosting: it may need a
+minute to wake up if nobody has used it recently).
+
 **Hosting it (Streamlit Community Cloud).** `streamlit_app.py` and `requirements.txt` are the
 entry point and install line. On <https://share.streamlit.io> choose *Create app*, pick this
 repository, branch `main`, main file `streamlit_app.py`, and Python 3.12 under *Advanced
